@@ -40,7 +40,7 @@ const D=JSON.parse(document.getElementById('page-data').textContent),E=s=>String
 document.getElementById('ttl').textContent=D.title;document.getElementById('sub').textContent=D.sub;
 const G={};D.groups.forEach(g=>G[g.id]=g);let sel=null;const info=document.getElementById('info');
 const tb=document.getElementById('rows');
-tb.innerHTML=D.groups.map(g=>`<tr data-g="${g.id}"><td><span class="sw" style="background:${g.color}"></span>${E(g.name)}<div class="sub">${E(g.pn)}</div></td><td class="n">${g.qty}</td><td>${E(g.mat)}</td><td class="n">${(g.qty*g.kg).toFixed(1)}</td></tr>`).join('');
+tb.innerHTML=D.groups.map(g=>`<tr data-g="${E(g.id)}"><td><span class="sw" style="background:${E(g.color)}"></span>${E(g.name)}<div class="sub">${E(g.pn)}</div></td><td class="n">${g.qty}</td><td>${E(g.mat)}</td><td class="n">${(g.qty*g.kg).toFixed(1)}</td></tr>`).join('');
 document.getElementById('tq').textContent=D.groups.reduce((a,g)=>a+g.qty,0);document.getElementById('tm').textContent=D.groups.reduce((a,g)=>a+g.qty*g.kg,0).toFixed(1);
 let model=null,pivot=null,parts=[],ex=0,exT=0,rotY=-.6,rotX=.35,zoom=1,auto=true;
 function apply(){if(!pivot)return;pivot.rotation.set(rotX,rotY,0);pivot.scale.setScalar(zoom*(1.2-.5*ex));}

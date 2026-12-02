@@ -1,4 +1,4 @@
-# Inline-4 engine as 27 named parts -> engine.glb (+ hero still). Headless:
+# Inline-4 engine as 31 named parts -> engine.glb (+ hero still). Headless:
 #   /Applications/Blender.app/Contents/MacOS/Blender -b -P engine.py -- OUTDIR
 import bpy, sys, math
 out = sys.argv[-1]

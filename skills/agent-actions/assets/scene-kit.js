@@ -10,10 +10,10 @@ window.Stage=function(canvas,opt){
   const draw=()=>opt.draw?opt.draw():r.render(scene,cam);
   function size(){const w=canvas.clientWidth,h=canvas.clientHeight;r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();draw();}
   addEventListener('resize',size);size();
-  let last=0,run=true;
-  function loop(t){if(!run)return;requestAnimationFrame(loop);if(t-last<33)return;const dt=Math.min((t-last)/1000,.1);last=t;
+  let last=0,run=true,raf=0;const animate=!reduced&&!opt.still;
+  function loop(t){if(!run)return;raf=requestAnimationFrame(loop);if(t-last<33)return;const dt=Math.min((t-last)/1000,.1);last=t;
     if(opt.update)opt.update(dt,t/1000,reduced);draw();}
-  document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run&&!reduced)requestAnimationFrame(loop);});
-  if(!reduced&&!opt.still)requestAnimationFrame(loop);
+  document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run&&animate){cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}});
+  if(animate)raf=requestAnimationFrame(loop);
   return{ok:true,reduced,scene,cam,renderer:r,draw};
 };

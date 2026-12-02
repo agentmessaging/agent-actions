@@ -55,7 +55,7 @@ body{margin:0;padding:20px;background:var(--bg);color:var(--fg);font:14px/1.5 sy
 const D=JSON.parse(document.getElementById('page-data').textContent),cv=document.getElementById('stage'),sl=document.getElementById('sl');
 document.getElementById('ttl').textContent=D.title;document.getElementById('a').textContent=D.before.label;document.getElementById('b').textContent=D.after.label;
 let paint=()=>{};const st=Stage(cv,{fallback:document.getElementById('fb'),still:true,draw:()=>paint()});
-function side(s,x0){const g=new THREE.Group(),mx=Math.max(...D.before.bars.map(b=>b[1]),.01);
+function side(s,x0){const g=new THREE.Group(),mx=Math.max(...D.before.bars.concat(D.after.bars).map(b=>b[1]),.01);
  s.bars.forEach((b,k)=>{const h=Math.max(b[1]/mx*4,.04),m=new THREE.Mesh(new THREE.BoxGeometry(.9,h,.9),new THREE.MeshStandardMaterial({color:s.color}));m.position.set(x0+k*1.3,h/2-2,0);g.add(m);});return g;}
 if(st.ok){const A=side(D.before,-6),B=side(D.after,1.6);st.scene.add(A,B);st.cam.position.set(0,1,11);st.cam.lookAt(0,0,0);
  const r=st.renderer;r.setScissorTest(true);

@@ -4,6 +4,7 @@
 # <!--PHYSICS--> inlines assets/cannon-es.min.js (cannon-es 0.20, about 130 KB) only for pages that ask for it.
 # With GLB set, replaces <!--GLB--> by the model as base64 JSON. A sandboxed canvas cannot load a CDN or a file.
 set -e
+[ -z "$GLB" ] || [ -f "$GLB" ] || { echo "GLB file not found: $GLB" >&2; exit 1; }
 D=$(cd "$(dirname "$0")/.." && pwd)
 python3 -I -c 'import re,json,sys;[json.loads(m) for m in re.findall(r"<script type=\"application/json\"[^>]*>(.*?)</script>",open(sys.argv[1]).read(),re.S)]' "$1" || { echo "invalid JSON in a page-data block of $1 (numbers need a leading 0, no trailing commas)" >&2; exit 1; }
 GLBFILE=$(mktemp); [ -n "$GLB" ] && { printf '<script type="application/json" id="glb">{"b64":"' ; base64 < "$GLB" | tr -d '\n'; printf '"}</script>\n'; } > "$GLBFILE"

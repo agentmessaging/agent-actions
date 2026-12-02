@@ -1,6 +1,6 @@
 # Headless Blender template: builds a scene, renders a still, exports model.glb into the current folder.
 # Run: /Applications/Blender.app/Contents/MacOS/Blender -b -P blender-scene.py -- BLENDER_EEVEE
-# EEVEE took ~8 s on an M4 Max. CYCLES took 166 s for one small frame: do not use it without asking. Render once, keep the result.
+# EEVEE took ~8 s on an M4 Max. CYCLES took 166 s for the first small frame (mostly shader compilation): ask before using it. Render once, keep the result.
 import bpy, sys
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1)

@@ -7,7 +7,7 @@ Tested 2026-12-02: WebGL works in the dashboard Canvas tab (ANGLE Metal, 30 fps)
 ## How
 
 1. Copy a template from `templates/` and edit only its `page-data` JSON block.
-2. Build it: `scripts/build-3d-page.sh templates/explain.src.html "$CANVAS_DIR/my-page.html"`. The script inlines `assets/three-gltf.min.js` (three.js r158 plus GLTFLoader, about 690 KB) and `assets/scene-kit.js`, because a canvas cannot load a CDN. A built page is about 700 KB: do not build one for a page that needs no 3D.
+2. Build it: `CANVAS_DIR=~/.aimaestro/agents/$AIM_AGENT_ID/canvas; scripts/build-3d-page.sh templates/explain.src.html "$CANVAS_DIR/my-page.html"`. The script inlines `assets/three-gltf.min.js` (three.js r158 plus GLTFLoader, about 690 KB) and `assets/scene-kit.js`, because a canvas cannot load a CDN. A built page is about 700 KB: do not build one for a page that needs no 3D.
 3. Tell the user to refresh the Canvas tab.
 
 | Template | For |
@@ -35,7 +35,7 @@ Tested 2026-12-02: WebGL works in the dashboard Canvas tab (ANGLE Metal, 30 fps)
 Blender makes assets; it does not run in the page.
 
 - **Run it headless:** `/Applications/Blender.app/Contents/MacOS/Blender -b -P scripts/blender-scene.py -- BLENDER_EEVEE`. The script builds a scene, renders a still and exports `model.glb`.
-- **Measured:** EEVEE 960x540 still, 8.5 s. Cycles (Metal) 960x540, 64 samples, 166 s for one small frame: do not use Cycles unless the user asks, and tell them it will heat the machine.
+- **Measured:** EEVEE 960x540 still, 8.5 s. Cycles (Metal) 960x540, 64 samples, 166 s for one small frame, mostly first-run shader compilation (later full-HD renders took 15 to 25 s, see "Film quality" below). Ask before a long Cycles render and tell the user it will heat the machine.
 - **Model into a page:** `GLB=model.glb scripts/build-3d-page.sh templates/model.src.html "$CANVAS_DIR/model.html"`. A 9.6 KB sphere and a 140 KB engine loaded and rendered correctly. No Draco or Meshopt decoder is bundled, so export uncompressed: `gltf-transform optimize in.glb out.glb --compress false` (needs `npm i -g @gltf-transform/cli`). Keep a model under about 2 MB.
 - **Still image:** a rendered PNG goes in as `<img src="data:image/png;base64,...">`, WebP preferred. **Short loop:** render frames, `ffmpeg` to WebM, 3 to 6 seconds, under 4 MB, `<video autoplay muted loop playsinline>` with a poster.
 - **Tested:** a 31-part engine (separate named meshes, a translucent part, per-part materials) loads and picks correctly; part counts matched the BOM.
