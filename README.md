@@ -133,7 +133,10 @@ Or add AAP as a source in your own plugin manifest:
 - **Where** to store canvas files (`~/.aimaestro/agents/<id>/canvas/`)
 - **How** to process `[CANVAS]` notifications and read interaction records
 - **Best practices** for the `maestro.send()` bridge API
-- **When and how** to build cinematic 3D pages (three.js, cannon-es physics, Blender renders), with ready templates, since 1.5.0
+- **Which format** to use: an A2UI page when the user has to act, HTML when the user has to look (since 1.4.0)
+- **When and how** to build cinematic 3D pages (three.js, cannon-es physics, Blender renders), with ready templates (since 1.5.0)
+
+The skill's version history is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Reference Implementation
 
