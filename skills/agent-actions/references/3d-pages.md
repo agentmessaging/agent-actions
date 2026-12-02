@@ -50,7 +50,7 @@ Cheaper options first: CSS and SVG animation, canvas 2D, then three.js, then Ble
 ## Gotchas found while testing
 
 - JSON in `page-data` must be strict: write `0.5`, never `.5`. The build script now stops with a message if a block is invalid (it failed twice before the check existed).
-- Put each marker (`<!--THREE-->`, `<!--KIT-->`, `<!--GLB-->`) on its own line.
+- Put each marker (`<!--THREE-->`, `<!--KIT-->`, `<!--GLB-->`; `<!--GLB:required-->` in a page that cannot work without a model, so the build stops when `GLB` is not set) on its own line.
 - Test a built page in a browser and read the console before telling the user it works; a syntax check does not catch a missing library or bad data.
 
 ## Physics (cannon-es)

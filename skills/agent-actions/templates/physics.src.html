@@ -11,7 +11,7 @@ button:disabled{opacity:.5;cursor:default}#fb{display:none;color:var(--mut)}</st
 {"title":"Engine teardown: drop the parts","sub":"Rigid-body physics (cannon-es). Each part is a box with its real size and mass. Drag to look around.",
  "mass":{"block":24,"oil_pan":2.2,"crankshaft":13,"crank_pin":0.3,"conrod":0.6,"piston":0.4,"spark_plug":0.05,"valve":0.07,"head":11.5,"valve_cover":0.9,"camshaft":3.1,"intake_manifold":2.4}}
 </script>
-<!--GLB-->
+<!--GLB:required-->
 <!--THREE-->
 <!--PHYSICS-->
 <!--KIT-->
@@ -38,8 +38,10 @@ if(st.ok){const G=document.getElementById('glb'),bin=atob(JSON.parse(G.textConte
   const fb=new CANNON.Body({mass:0,shape:new CANNON.Plane(),material:mat,collisionFilterGroup:1,collisionFilterMask:-1});fb.quaternion.setFromEuler(-Math.PI/2,0,0);fb.position.set(0,floorY,0);world.addBody(fb);
   parts.forEach(p=>{const b=new CANNON.Body({mass:D.mass[p.g]||1,shape:new CANNON.Box(new CANNON.Vec3(p.half.x,p.half.y,p.half.z)),material:mat,collisionFilterGroup:2,collisionFilterMask:1,sleepSpeedLimit:.3,sleepTimeLimit:.4,linearDamping:.15,angularDamping:.35});
    b.position.copy(p.p0);b.quaternion.copy(p.q0);const d=p.p0.clone().sub(center);d.y+=.6;d.normalize().multiplyScalar(1.5+Math.random()*2.5);b.velocity.set(d.x,d.y+1.5,d.z);b.angularVelocity.set((Math.random()-.5)*8,(Math.random()-.5)*8,(Math.random()-.5)*8);world.addBody(b);p.b=b;});}
- b1.onclick=()=>{if(mode==='sim'||!parts.length)return;build();mode='sim';tMode=0;b2.disabled=false;try{maestro.send('click','scatter',{parts:parts.length})}catch(e){}};
- b2.onclick=()=>{if(mode!=='sim')return;mode='return';tMode=0;b1.disabled=true;parts.forEach(p=>{p.from=p.m.position.clone();p.fromQ=p.m.quaternion.clone();});stEl.textContent='reassembling';};
+ b1.onclick=()=>{if(mode==='sim'||!parts.length)return;build();mode='sim';tMode=0;b2.disabled=false;
+  if(st.reduced){for(let i=0;i<900;i++){if(i===30)parts.forEach(p=>{p.b.collisionFilterMask=-1;});world.step(1/60);}world._pp=true;parts.forEach(p=>{p.m.position.copy(p.b.position);p.m.quaternion.copy(p.b.quaternion);});stEl.textContent='scattered (reduced motion: end state only)';st.draw();}
+ try{maestro.send('click','scatter',{parts:parts.length})}catch(e){}};
+ b2.onclick=()=>{if(mode!=='sim')return;if(st.reduced){parts.forEach(p=>{p.m.position.copy(p.p0);p.m.quaternion.copy(p.q0);});mode='rest';stEl.textContent='assembled';st.draw();return;}mode='return';tMode=0;b1.disabled=true;parts.forEach(p=>{p.from=p.m.position.clone();p.fromQ=p.m.quaternion.clone();});stEl.textContent='reassembling';};
  document.getElementById('gr').oninput=e=>{if(world)world.gravity.set(0,-e.target.value,0);};
  let drag=null;cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};auto=false;cv.setPointerCapture(e.pointerId);});cv.addEventListener('pointerup',()=>drag=null);
  cv.addEventListener('pointermove',e=>{if(!drag)return;orbit.a-=(e.clientX-drag.x)*.01;orbit.e=Math.max(.05,Math.min(1.4,orbit.e+(e.clientY-drag.y)*.01));drag={x:e.clientX,y:e.clientY};cam();st.draw();});

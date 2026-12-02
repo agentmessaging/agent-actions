@@ -24,11 +24,11 @@ const cube=new THREE.Mesh(new THREE.BoxGeometry(1.4,1.4,1.4),new THREE.MeshStand
 sc.add(new THREE.AmbientLight(0xffffff,.5));const L=new THREE.DirectionalLight(0xffffff,1.2);L.position.set(3,4,5);sc.add(L);
 function size(){const w=cv.clientWidth,h=cv.clientHeight;r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
 size();addEventListener('resize',size);
-let last=0,frames=0,t0=performance.now(),run=true;
-function loop(t){if(!run)return;requestAnimationFrame(loop);if(t-last<33)return;last=t; // 30 fps cap
+let last=0,frames=0,t0=performance.now(),run=true,raf=0;
+function loop(t){if(!run)return;raf=requestAnimationFrame(loop);if(t-last<33)return;last=t; // 30 fps cap
  if(!reduced){cube.rotation.x+=.012;cube.rotation.y+=.017;}r.render(sc,cam);frames++;}
-document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)requestAnimationFrame(loop);}); // pause when hidden
-r.render(sc,cam);if(!reduced)requestAnimationFrame(loop);
+document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run&&!reduced){cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}}); // pause when hidden
+r.render(sc,cam);if(!reduced)raf=requestAnimationFrame(loop);
 setTimeout(()=>{info.fps=Math.round(frames/((performance.now()-t0)/1000));st.textContent='WebGL OK · '+info.gpu+' · three r'+info.three+' · '+info.fps+' fps'+(reduced?' · reduced motion (static)':'');
  try{maestro.send('custom','webgl',info)}catch(e){}},3000);
 })();
