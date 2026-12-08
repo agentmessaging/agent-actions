@@ -57,7 +57,7 @@ The provider reads the tags from the file. It can cache them by the file's modif
 
 A provider can let a person change a page's tags. The edit writes the new list into the page file and changes nothing else:
 
-- **HTML**: replace the `content` of the first `aap:tags` element. If there is none, insert `<meta name="aap:tags" content="...">` at the start of `<head>` (or at the start of the file when there is no `<head>`). An empty list removes the element.
+- **HTML**: replace the `content` of the first `aap:tags` element. If there is none, insert `<meta name="aap:tags" content="...">` at the start of `<head>` (when there is no `<head>`, at the start of the file, after the `<!DOCTYPE>` if there is one). An empty list removes the element.
 - **A2UI JSON**: set the top-level `tags` member. A bare list of messages becomes the object form, `{"tags": [...], "messages": [...]}`. An empty list removes the `tags` member. Other members keep their values; whitespace can change.
 - **A2UI JSONL**: not editable; the provider rejects the edit.
 
