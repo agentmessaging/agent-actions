@@ -78,6 +78,7 @@ The full protocol specification is in the [`spec/`](spec/) directory:
 - [05-transport.md](spec/05-transport.md) — Transport and API endpoints
 - [06-security.md](spec/06-security.md) — Security considerations
 - [07-implementers.md](spec/07-implementers.md) — Implementer checklist
+- [08-page-tags.md](spec/08-page-tags.md) — Page tags (HTML meta element, A2UI `tags` member)
 
 Or read the complete spec in one file: [PROTOCOL.md](PROTOCOL.md)
 
@@ -135,6 +136,7 @@ Or add AAP as a source in your own plugin manifest:
 - **Best practices** for the `maestro.send()` bridge API
 - **Which format** to use: an A2UI page when the user has to act, HTML when the user has to look (since 1.4.0)
 - **When and how** to build cinematic 3D pages (three.js, cannon-es physics, Blender renders), with ready templates (since 1.5.0)
+- **How to tag** a page so people can find and filter it in the dashboard (since 1.6.0)
 
 The skill's version history is in [CHANGELOG.md](CHANGELOG.md).
 

@@ -2,6 +2,11 @@
 
 The protocol specification is v1.0. The versions below are versions of the `agent-actions` skill (`skills/agent-actions/SKILL.md`).
 
+## 1.6.0 (2026-12-07)
+
+- Page tags: `<meta name="aap:tags" content="...">` in an HTML page, a top-level `tags` array in an A2UI page (object form). The dashboard lists, filters and edits them. Spec: `spec/08-page-tags.md`.
+- When rewriting a page, keep its tags; the user may have edited them.
+
 ## 1.5.0 (2026-12-02)
 
 - Opt-in 3D and cinematic pages: three.js r158 (with GLTFLoader) and cannon-es 0.20 physics, inlined into the page by `scripts/build-3d-page.sh`, because a canvas page cannot load a CDN.
