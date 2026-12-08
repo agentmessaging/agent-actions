@@ -345,6 +345,10 @@ Canvas HTML files are stored at:
 
 Subdirectories are allowed (e.g., `reports/q1-summary.html`). The agent writes files here; the provider reads and renders them.
 
+### Page Tags
+
+A page can carry up to 20 tags (1 to 32 characters each, no control characters, no comma; compared case-insensitively). An HTML page puts them in `<head>` as `<meta name="aap:tags" content="report, weekly">`. An A2UI page (`*.a2ui.json`) uses the object form with a top-level array: `{"tags": ["report", "weekly"], "messages": [...]}`. A provider returns `tags` per page when it lists pages, and an edit from the provider rewrites only that element or member. Full rules: [spec/08-page-tags.md](spec/08-page-tags.md).
+
 ---
 
 ## 15. Relationship to AMP & AID

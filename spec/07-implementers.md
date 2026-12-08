@@ -10,6 +10,7 @@ For building an AAP-compatible provider:
 - [ ] Store interaction as JSON (recommended: file-per-interaction)
 - [ ] Notify agent (optional, provider-specific mechanism)
 - [ ] Expose API for listing interactions (optional)
+- [ ] Return each page's tags when listing pages, and edit them in place ([page tags](08-page-tags.md), optional)
 
 ## Relationship to AMP & AID
 
